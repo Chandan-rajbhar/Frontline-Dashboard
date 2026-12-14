@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #eef0f3;
+  --panel: #ffffff;
+  --ink: #14213a;
+  --mute: #5d6b82;
+  --line: #dde2ea;
+
+  --chip-good-bg: #e2f3ea;
+  --chip-good-ink: #1f7a4d;
+  --chip-warn-bg: #fbf0d6;
+  --chip-warn-ink: #8a5a00;
+  --chip-info-bg: #e3edfa;
+  --chip-info-ink: #1d4f91;
+  --chip-bad-bg: #fbe5e5;
+  --chip-bad-ink: #a3262a;
+  --chip-gray-bg: var(--line);
+  --chip-gray-ink: var(--mute);
+}
+
+.dark {
+  --bg: #0a1220;
+  --panel: #111c2f;
+  --ink: #e8edf6;
+  --mute: #93a1b8;
+  --line: #223350;
+
+  --chip-good-bg: #143325;
+  --chip-good-ink: #6fd2a0;
+  --chip-warn-bg: #3a2d0e;
+  --chip-warn-ink: #f0c46a;
+  --chip-info-bg: #152c4d;
+  --chip-info-ink: #8fb8f0;
+  --chip-bad-bg: #3d1719;
+  --chip-bad-ink: #f09a9d;
+  --chip-gray-bg: var(--line);
+  --chip-gray-ink: var(--mute);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Barlow', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #c9a227;
+    outline-offset: 2px;
+  }
+
+  html,
+  body,
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 100vh;
+  transition: grid-template-columns 180ms ease;
+}
+
+.app-layout.is-collapsed {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+
+.app-sidebar {
+  background: linear-gradient(180deg, #0b1f3a 0%, #08182e 100%);
+  color: #cfd8e8;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: max(18px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
+}
+
+.app-main {
+  min-width: 0;
+  padding: max(22px, env(safe-area-inset-top)) 26px max(22px, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 1023px) {
+  .app-layout,
+  .app-layout.is-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 260px;
+    height: 100dvh;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 200ms ease;
+    box-shadow: 4px 0 24px rgba(11, 31, 58, 0.25);
+  }
+
+  .app-sidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    padding: 0 14px max(22px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .app-main {
+    padding: 0 22px max(22px, env(safe-area-inset-bottom));
+  }
+}
+
+.fc-coin-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #f1d77a 0%, #c9a227 55%, #8d7013 100%);
+  border: 3px dotted #0b1f3a;
+  box-shadow: 0 0 0 2px #c9a227;
+  color: #0b1f3a;
+  font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fc-silver-coin {
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #e6ebf2 50%, #b7c2d2 100%);
+  border: 2px solid #c9a227;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.72), 0 2px 6px rgba(11, 31, 58, 0.12);
+  color: #0b1f3a;
+  font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.hero-kpi {
+  background-color: #0b1f3a;
+  border: 1px solid #0b1f3a;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.12);
+}
+
+.kanban-column {
+  background-color: color-mix(in srgb, #0b1f3a 6%, var(--panel));
+}
+
+.dark .kanban-column {
+  background-color: color-mix(in srgb, #0b1f3a 42%, var(--panel));
+}
+
+dialog.fc-dialog {
+  background: transparent;
+  border: none;
+  padding: 16px;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: auto;
+  color: var(--ink);
+}
+
+dialog.fc-dialog::backdrop {
+  background: rgba(11, 31, 58, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+dialog.fc-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  dialog.fc-drawer {
+    width: 50vw;
+    max-width: 50vw;
+  }
+}
+
+dialog.fc-drawer::backdrop {
+  background: rgba(11, 31, 58, 0.45);
+  backdrop-filter: blur(2px);
+}
