@@ -63,6 +63,13 @@ const LONG_TEXT_KEYS = new Set([
   'excerpt',
   'content',
 ]);
+const FULL_WIDTH_KEYS = new Set([
+  ...LONG_TEXT_KEYS,
+  'title',
+  'question',
+  'subject',
+  'url',
+]);
 const NUMERIC_KEYS = new Set([
   'regularPrice',
   'salePrice',
@@ -165,15 +172,16 @@ function DetailEditForm({ detail }: { detail: DetailModalState }) {
 
   return (
     <form onSubmit={handleSave} className="flex-1 flex flex-col min-h-0">
-      <div className="flex-1 overflow-y-auto px-5 py-4 grid gap-3.5 content-start">
+      <div className="flex-1 overflow-y-auto px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5 content-start">
         {editableEntries.map(([key]) => {
           const isReadOnlyId = key === 'id' || key === 'orderNo';
           const currentVal = draft[key];
           const options = getSelectOptions(detail.dataset, key);
           const inputId = `drawer-field-${key}`;
+          const isFullWidth = FULL_WIDTH_KEYS.has(key);
 
           return (
-            <div key={key}>
+            <div key={key} className={isFullWidth ? 'sm:col-span-2' : undefined}>
               <label
                 htmlFor={inputId}
                 className="block text-[13px] font-semibold text-mute mb-1"
